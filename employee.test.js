@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const m=require('./models/employee');
+const valid={name:'Test Employee',email:'test@example.com',phone:'0821234567',age:'25',department:'IT',salary:'10000'};
+test('PA0503 valid and invalid input, duplicate and edit, salary',()=>{assert.deepEqual(m.validate(valid).errors,{});const bad=m.validate({...valid,age:'17',email:'bad',salary:'0',phone:'abc',name:'A',department:'Unknown'});assert.equal(Object.keys(bad.errors).length,6);const e=m.save(valid);assert.equal(m.annualSalary(e),120000);assert.ok(m.validate(valid).errors.email);assert.deepEqual(m.validate(valid,e.id).errors,{});});

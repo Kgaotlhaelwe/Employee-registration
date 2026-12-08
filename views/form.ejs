@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Employee form</title><link rel="stylesheet" href="/style.css"></head><body><main><h1><%= id ? 'Edit employee' : 'Register employee' %></h1><a href="/employees">Back to employees</a>
+<!-- PA0502 / PA0505: forms. PA0507: metadata-driven labels and inputs. PA0506: HTML validation. -->
+<form method="post" action="<%= id ? '/employees/edit/'+id : '/employees/add' %>">
+<% for(const [key,rule] of Object.entries(fields)){ %>
+<label for="<%= key %>"><%= rule.label %></label>
+<% if(rule.type==='select'){ %><select id="<%= key %>" name="<%= key %>" required><option value="">Select department</option><% rule.options.forEach(option=>{ %><option <%= values[key]===option?'selected':'' %>><%= option %></option><% }) %></select>
+<% }else{ %><input id="<%= key %>" name="<%= key %>" type="<%= rule.type %>" value="<%= values[key]??'' %>" <% if(rule.required){ %>required<% } %> <% if(rule.minLength){ %>minlength="<%= rule.minLength %>"<% } %> <% if(rule.pattern){ %>pattern="<%= rule.pattern %>"<% } %> <% if(rule.min!==undefined){ %>min="<%= rule.min %>"<% } %> <% if(rule.max!==undefined){ %>max="<%= rule.max %>"<% } %> <% if(rule.step){ %>step="<%= rule.step %>"<% } %>><% } %>
+<!-- PA0508: display server validation errors. -->
+<% if(errors[key]){ %><p class="error" role="alert"><%= errors[key] %></p><% } %>
+<% } %><button>Save employee</button></form></main></body></html>
